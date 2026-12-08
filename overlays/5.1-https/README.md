@@ -10,7 +10,7 @@ skip it, point `6.0-hpa` at `5.0-gateway-api` instead (Week 8, slide 54).
   `openssl` in the course [toolbox image](../../../toolbox/README.md)) and store it in a
   `kubernetes.io/tls` Secret in the `todolist` namespace with `kubectl create secret tls`.
   Once you know the manual steps, the utility script does both:
-  `./scripts/create-tls-secret -n todolist --name todolist-tls-secret --host todolist.<name>.local`.
+  `./scripts/create-tls-secret -n todolist --name todolist-tls-secret-secret --host todolist.<name>.local`.
   Don't commit the key.
 - Add an `https` listener on port 443 to the Gateway that terminates TLS with that Secret.
 - Serve **both** paths, `/` (web UI) and `/api/v1` (API), on the `https` listener only:
